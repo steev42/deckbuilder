@@ -1,20 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://cvp0xeoha1nhi"]
+[gd_scene load_steps=5 format=3 uid="uid://cvp0xeoha1nhi"]
 
 [ext_resource type="Script" path="res://scenes/camp/campfire.gd" id="1_d8m54"]
-[ext_resource type="Script" path="res://custom_resources/run_stats.gd" id="2_43gjn"]
 [ext_resource type="PackedScene" uid="uid://ci0yw2omi1g5f" path="res://scenes/ui/campfire_option_ui.tscn" id="2_ups8b"]
 [ext_resource type="Resource" uid="uid://6lwlwim147b0" path="res://effects/campfire_effects/campfire_heal_effect.tres" id="3_46rwo"]
 [ext_resource type="Resource" uid="uid://f1keeqnp4xd3" path="res://combatants/characters/warrior/warrior.tres" id="4_8oext"]
-
-[sub_resource type="Resource" id="Resource_8cbmk"]
-script = ExtResource("2_43gjn")
-gold = 70
-card_rewards = 3
-common_weight = 6.0
-uncommon_weight = 3.7
-rare_weight = 0.3
-campfire_options = Array[Resource("res://effects/campfire_effects/campire_effect.gd")]([ExtResource("3_46rwo")])
-campfire_selections = 1
 
 [node name="Campfire" type="Control"]
 layout_mode = 3
@@ -25,7 +14,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_d8m54")
-run_stats = SubResource("Resource_8cbmk")
 character_stats = ExtResource("4_8oext")
 
 [node name="ColorRect" type="ColorRect" parent="."]

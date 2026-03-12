@@ -1,7 +1,6 @@
 class_name CampfireUI
 extends Control
 
-@export var run_stats : RunStats
 @export var character_stats: Stats_Player
 
 @onready var campfire_options: GridContainer = %CampfireOptions
@@ -15,7 +14,7 @@ func _ready() -> void:
 	uses.clear()
 	for opt in campfire_options.get_children():
 		opt.queue_free()
-	for option in run_stats.campfire_options:
+	for option in GameState.run.campfire_options:
 		if not option:
 			continue
 		var child = CAMPFIRE_OPTION_UI.instantiate()
@@ -39,5 +38,5 @@ func _on_campfire_event_completed(option_button: CampfireOptionUI) -> void:
 		option_button.button.disabled = true
 		option_button.button_image.modulate = Color.GRAY
 	actions += 1
-	if actions >= run_stats.campfire_selections:
+	if actions >= GameState.run.campfire_selections:
 		print ("Done with campfire, figure out how to exit here")

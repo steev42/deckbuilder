@@ -2,6 +2,7 @@ class_name RunStats
 extends Resource
 
 signal gold_changed
+signal player_character_changed
 
 const STARTING_GOLD := 70
 const BASE_CARD_REWARDS := 3
@@ -18,11 +19,15 @@ const BASE_RARE_WEIGHT := 0.3
 @export var campfire_options : Array[CampfireEffect] = []
 @export var campfire_selections : int = 1
 
+var player_stats : Stats_Player : set = set_player_stats
+
+func set_player_stats(new_player_stats: Stats_Player) -> void:
+	player_stats = new_player_stats
+	player_character_changed.emit()
 
 func set_gold(new_amount: int) -> void:
 	gold = new_amount
 	gold_changed.emit()
-
 
 func reset_weights() -> void:
 	common_weight = BASE_COMMON_WEIGHT

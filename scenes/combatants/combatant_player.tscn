@@ -6,3 +6,21 @@
 [node name="CombatantPlayer" groups=["player"] instance=ExtResource("1_org5a")]
 script = ExtResource("2_skhvy")
 target_type = 0
+
+[node name="Image" parent="." index="0"]
+position = Vector2(32, 28)
+
+[node name="CollisionShape2D" parent="." index="2"]
+position = Vector2(32, 28)
+
+[node name="StatsUI" parent="." index="3"]
+offset_left = -41.0
+offset_top = 66.0
+offset_right = 111.0
+offset_bottom = 94.0
+
+[node name="EffectsUI" parent="." index="4"]
+offset_left = -141.0
+offset_top = 94.0
+offset_right = 259.0
+offset_bottom = 139.0

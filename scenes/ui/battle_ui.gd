@@ -27,6 +27,7 @@ func initialize_card_pile_ui() -> void:
 
 
 func _set_char_stats(value : Stats_Player) -> void:
+	print ("BattleUI._set_char_stats")
 	char_stats = value
 	mana_ui.char_stats = char_stats
 	hand.char_stats = char_stats

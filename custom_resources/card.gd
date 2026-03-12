@@ -93,6 +93,7 @@ func _get_targets(targets: Array[Node]) -> Array[Node]:
 
 func play(targets: Array[Node], char_stats: Stats) -> void:
 	Events.card_played.emit(self)
+	print ("Played Card ", id ," for ", cost, " mana. Combatant has ", char_stats.mana," to spend. New total should be ", (char_stats.mana - cost))
 	char_stats.mana -= cost
 	
 	if is_single_targeted():

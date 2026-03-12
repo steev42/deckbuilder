@@ -14,7 +14,6 @@ const GOLD_TEXT := "%s gold"
 const CARD_ICON := preload("res://art/white-star.png")
 const CARD_TEXT := "Add New Card"
 
-@export var run_stats: RunStats
 @export var character_stats: Stats_Player
 
 var card_reward_total_weight := 0.0
@@ -47,7 +46,7 @@ func add_card_reward() -> void:
 
 
 func _show_card_rewards() -> void:
-	if not run_stats or not character_stats:
+	if not character_stats:
 		return
 	
 	var card_rewards := CARD_REWARD_SCENE.instantiate() as CardRewards
@@ -56,7 +55,7 @@ func _show_card_rewards() -> void:
 	
 	var card_reward_array: Array[Card] = []
 	var available_cards: Array[Card] = character_stats.draftable_cards.cards.duplicate(true)
-	for i in run_stats.card_rewards:
+	for i in GameState.run.card_rewards:
 		_setup_card_chances()
 		var roll := randf_range(0.0, card_reward_total_weight)
 		#TODO Update to use Rarity trait instead of Rarity
@@ -73,17 +72,17 @@ func _show_card_rewards() -> void:
 
 
 func _setup_card_chances() -> void:
-	card_reward_total_weight = run_stats.common_weight + run_stats.uncommon_weight + run_stats.rare_weight
-	card_rarity_weights[Card.Rarity.COMMON] = run_stats.common_weight
-	card_rarity_weights[Card.Rarity.UNCOMMON] = run_stats.common_weight+run_stats.uncommon_weight
+	card_reward_total_weight = GameState.run.common_weight + GameState.run.uncommon_weight + GameState.run.rare_weight
+	card_rarity_weights[Card.Rarity.COMMON] = GameState.run.common_weight
+	card_rarity_weights[Card.Rarity.UNCOMMON] = GameState.run.common_weight+GameState.run.uncommon_weight
 	card_rarity_weights[Card.Rarity.RARE] = card_reward_total_weight
 
 
 func _modify_weights(rarity_rolled: Card.Rarity) -> void:
 	if rarity_rolled == Card.Rarity.RARE:
-		run_stats.rare_weight = RunStats.BASE_RARE_WEIGHT
+		GameState.run.rare_weight = GameState.run.BASE_RARE_WEIGHT
 	else:
-		run_stats.rare_weight = clampf(run_stats.rare_weight + 0.3, run_stats.BASE_RARE_WEIGHT, 5.0)
+		GameState.run.rare_weight = clampf(GameState.run.rare_weight + 0.3, GameState.run.BASE_RARE_WEIGHT, 5.0)
 
 
 func _get_random_available_card(available: Array[Card], rarity: Card.Rarity) -> Card:
@@ -95,9 +94,7 @@ func _get_random_available_card(available: Array[Card], rarity: Card.Rarity) -> 
 
 
 func _on_gold_reward_taken(amount: int) -> void:
-	if not run_stats:
-		return
-	run_stats.gold += amount
+	GameState.run.gold += amount
 	
 
 func _on_card_reward_taken(card: Card) -> void:

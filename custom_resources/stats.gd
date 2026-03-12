@@ -59,18 +59,26 @@ func set_health (value : int) -> void:
 		death_check_required.emit()
 
 
+func set_max_health(value: int) -> void:
+	max_health = value
+	set_health(health)
+	
+
 func set_block (value : int) -> void:
 	block = clampi(value, 0, 999)
 	stats_changed.emit()
 
 
 func set_mana (value: int) -> void:
+	print ("Setting mana; value = ", value, "; max = ", max_mana)
 	mana = clampi(value, 0, max_mana) 
 	# TODO: Allow going over maximum with effects that aren't turn-based auto-generation?
+	print ("Mana changed to ",mana ,"; emitting stats_changed")
 	stats_changed.emit()
 
 
 func regenerate_mana() -> void:
+	print("Regenerating mana; starting mana: ", mana, " regeneration: ", mana_regeneration, " max: ", max_mana, " new total: ", (mana + mana_regeneration))
 	if mana >= max_mana:
 		return
 	mana += mana_regeneration

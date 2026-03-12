@@ -23,15 +23,17 @@ const MAP_SCENE = preload("res://scenes/map/map.tscn")
 @onready var gold_ui: GoldUI = %GoldUI
 
 var character: Stats_Player
-var stats : RunStats
 
 func _ready() -> void:
 	if not run_startup:
 		return
+
+	add_console_commands()
 	
 	match run_startup.type:
 		RunStartup.Type.NEW_RUN:
 			character = run_startup.picked_character.create_instance()
+			GameState.start_new_run()
 			run_character.texture = character.portrait
 			_start_run()
 		RunStartup.Type.CONTINUED_RUN:
@@ -39,7 +41,8 @@ func _ready() -> void:
 
 
 func _start_run() -> void:
-	stats = RunStats.new()
+	
+	GameState.run.set_player_stats(character)
 	_setup_event_connections()
 	_setup_top_bar()
 	print("TODO: procedurally generate map")
@@ -73,7 +76,6 @@ func _setup_event_connections() -> void:
 
 
 func _setup_top_bar() -> void:
-	gold_ui.run_stats = stats
 	deck_button.card_pile = character.deck
 	deck_view.card_pile = character.deck
 	deck_button.pressed.connect(deck_view.show_current_view.bind("Deck"))
@@ -85,7 +87,6 @@ func _on_map_exited() -> void:
 
 func _on_battle_won() -> void:
 	var reward_scene := _change_view(BATTLE_REWARDS_SCENE) as BattleReward
-	reward_scene.reward_gui.run_stats = stats
 	reward_scene.reward_gui.character_stats = character
 	
 	# TEMP TESTING CODE
@@ -95,15 +96,44 @@ func _on_battle_won() -> void:
 
 func _on_treasure_room_entered() -> void:
 	var treasure_scene := _change_view(TREASURE_ROOM_SCENE) as TreasureUI
-	treasure_scene.reward_gui.run_stats = stats
 	treasure_scene.reward_gui.character_stats = character
 	
 	#TEMP TESTING CODE
 	treasure_scene.reward_gui.add_gold_reward(28)
 	treasure_scene.reward_gui.add_card_reward()
 
-
 func _on_campfire_room_entered() -> void:
 	var campfire_scene := _change_view(CAMPFIRE_SCENE) as CampfireUI
-	campfire_scene.run_stats = stats
 	campfire_scene.character_stats = character
+	
+func _on_battle_room_entered() -> void:
+	var battle_scene := _change_view(BATTLE_SCENE) as Battle
+	battle_scene.char_stats = GameState.run.player_stats.create_instance()
+	battle_scene.player.set_stats(battle_scene.char_stats)
+	battle_scene.start_battle()	
+
+func _on_shop_room_entered() -> void:
+	_change_view(SHOP_SCENE)
+	
+func _set_player_max_health(new_max: String) -> void:
+	GameState.run.player_stats.set_max_health(new_max.to_int())
+	Console.print_line("Players maximum health is now %s." % new_max)
+
+func _full_heal_player() -> void:
+	GameState.run.player_stats.health = GameState.run.player_stats.max_health
+	Console.print_line("Player set to maximum health")
+
+func _add_gold(value: String) -> void:
+	GameState.run.gold += value.to_int()
+	Console.print_line("Added %s gold." % value)
+
+func add_console_commands() -> void:
+	Console.add_command("enter_treasure_room", _on_treasure_room_entered)
+	Console.add_command("enter_campfire_room", _on_campfire_room_entered)
+	Console.add_command("enter_battle_room", _on_battle_room_entered)
+	Console.add_command("battle", _on_battle_room_entered)
+	Console.add_command("enter_shop_room", _on_shop_room_entered)
+	
+	Console.add_command("set_player_max_health", _set_player_max_health, ["maximum_health"], 1, "Set the players maximum health")
+	Console.add_command("full_heal", _full_heal_player, [], 0, "Set the players current health to their maximum")
+	Console.add_command("add_gold", _add_gold, ["gold"], 1, "Give the player the amount of gold passed as an argument")

@@ -31,7 +31,7 @@ func set_stats(value:Stats) -> void:
 		return
 
 	# If AI, need to create new instance. If player, instance created in
-	# run script (eventually--currently battle).
+	# run script.
 	if target_type == TargetType.PLAYER:
 		stats = value
 	else:

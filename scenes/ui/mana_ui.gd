@@ -17,4 +17,5 @@ func _set_char_stats(value: Stats) -> void:
 	_on_stats_changed()
 
 func _on_stats_changed() -> void:
+	print ("ManaUI._on_stats_changed()")
 	mana_label.text = "%s/%s" % [char_stats.mana, char_stats.max_mana]
